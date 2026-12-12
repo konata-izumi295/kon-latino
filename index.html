@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-419"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-ON! After School Live!! HD · Parche en español latino</title>
+<meta name="theme-color" content="#fff9ef"><meta name="description" content="Descarga el parche en español latino de K-ON! Houkago Live!! HD Ver. Guía para PPSSPP y PS3, subtítulos para Windows y verificación local de la ISO.">
+<link rel="icon" href="img/logo.png"><link rel="stylesheet" href="estilo.css"><script defer src="sha256.js"></script><script defer src="club.js"></script></head>
+<body id="inicio">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header><div class="wrap"><a class="brand" href="#inicio"><i>♫</i>K-ON! <span>Latino</span></a><nav><a href="#descargas">Descargas</a><a href="#guia">Instalación</a><a href="#capturas">Capturas</a><a href="#ayuda">Dudas</a></nav><a class="credit" href="#creditos">★ Créditos</a></div></header>
+<main class="wrap">
+<div class="hero"><div class="intro"><strong class="tape">¡Desde el club de música ligera!</strong>
+<h1><img src="img/logo.png" alt="K-ON! After School Live!! Parche Español"></h1>
+<p><b>K-ON! Houkago Live!! HD Ver.</b> en español latino para PPSSPP y PS3. Menús y diálogos traducidos, con los títulos de las canciones en romaji.</p>
+<div class="actions"><a class="btn" href="#descargas"><svg><use href="#down"/></svg>Descargar parche</a><a class="btn white" href="#guia">Cómo instalar</a></div>
+</div>
+<div class="stage"><span class="note n1">♫</span><span class="note n2">★</span><span class="note n3">♪</span>
+<div class="psp"><div class="cross"></div><div class="stick"></div><div class="screen"><img id="slide" src="img/banda.png" alt="Selección de personaje en español"></div><div class="pad"><b>△</b><b>□</b><b>○</b><b>×</b></div><small>♪ &nbsp; HŌKAGO TEA TIME &nbsp; ♪</small></div>
+<div class="pager"><button aria-label="Captura anterior" id="prev">‹</button><div id="dots"></div><button aria-label="Captura siguiente" id="next">›</button></div>
+</div></div>
+<section id="descargas"><h2><i>♪</i> Descargas</h2>
+<p class="lead">Empieza con el parche base. Si juegas en PS3, descarga también la actualización.</p>
+<div class="grid">
+<a class="cass" href="https://github.com/konata-izumi295/kon-latino/releases/download/v5.3/kon-v5.xdelta" download><span>01 &nbsp; PARCHE BASE</span><strong>PPSSPP + PS3</strong><div class="reel"></div><footer>v5 · XDELTA · 920 MB <svg><use href="#down"/></svg></footer></a>
+<a class="cass blue" href="https://github.com/konata-izumi295/kon-latino/releases/download/v5.3/kon-ps3-v53.zip" download><span>02 &nbsp; SOLO PARA PS3</span><strong>Actualización PS3</strong><div class="reel"></div><footer>v5.3 · ZIP · 5.5 MB <svg><use href="#down"/></svg></footer></a>
+<a class="cass yellow" href="https://github.com/konata-izumi295/kon-latino/releases/download/v5.3/subtitulos-windows.exe" download><span>EXTRA &nbsp; WINDOWS</span><strong>Subtítulos</strong><div class="reel"></div><footer>PPSSPP · EXE · 25.9 MB <svg><use href="#down"/></svg></footer></a>
+</div>
+<p class="lead">Necesitas tu propia copia japonesa de la edición HD. Las descargas no incluyen el juego.</p>
+</section>
+<section id="guia"><h2><i>♫</i> Cómo instalar</h2>
+<div class="paper">
+<h3>Primero, verifica tu copia</h3>
+<p>Usa la ISO interna de <b>PSP Remaster HD (NPJB40002)</b> de 1.282.244.608 bytes. La ISO del disco completo de PS3 y la edición original de PSP son distintas. Guarda una copia del original.</p>
+<details><summary>¿Cómo obtengo la ISO interna?</summary><p>En tu respaldo de la instalación japonesa, busca <code>/dev_hdd0/game/NPJB40002/USRDIR/CONTENT/EBOOT.PBP</code>. Trabaja con una copia en tu PC. Con <a href="https://github.com/LunaMoo/iPBP">iPBP de LunaMoo</a> instalado, abre la terminal en esa carpeta y ejecuta <code>ipbp pbp2iso EBOOT.PBP japonesa.iso</code>. Comprueba el resultado aquí antes de aplicar el parche.</p></details>
+<div class="verify"><label class="btn white">Elegir ISO<input type="file" id="iso" accept=".iso"></label><output id="result" aria-live="polite">La revisión se hace en tu dispositivo. El archivo se queda contigo.</output></div>
+<details><summary>Ver las huellas SHA-256</summary><p>Estas huellas permiten identificar cada ISO byte por byte.</p><div id="hashes"></div><p><a href="https://github.com/konata-izumi295/kon-latino/releases/download/v5.3/SHA256.txt">Huellas de los archivos de descarga</a></p></details>
+</div>
+<div class="tabs" aria-label="Plataforma"><button aria-pressed="true" data-tab="pc">PPSSPP</button><button aria-pressed="false" data-tab="ps3">PlayStation 3</button><button aria-pressed="false" data-tab="sub">Subtítulos</button></div>
+<div class="paper guide" id="pc"><h3>Jugar en PPSSPP</h3><ol>
+<li><b>Descarga el parche base</b> y una herramienta compatible con <a href="https://github.com/jmacd/xdelta/releases">xdelta3</a>. Pon el parche y tu ISO japonesa en una misma carpeta.</li>
+<li><b>Aplica la v5.</b> Elige <code>japonesa.iso</code> como origen, <code>kon-v5.xdelta</code> como parche y <code>K-ON HD - Latino v5.iso</code> como salida. Si usas la terminal con xdelta3 disponible, ejecuta este comando.<pre>xdelta3 -d -s japonesa.iso kon-v5.xdelta "K-ON HD - Latino v5.iso"</pre></li>
+<li><b>Abre la nueva ISO</b> en <a href="https://www.ppsspp.org/download/">PPSSPP</a>. En Windows puedes añadir los subtítulos desde la tercera pestaña.</li></ol></div>
+<div class="paper guide" id="ps3" hidden><h3>Jugar en PlayStation 3</h3><ol>
+<li><b>Prepara la ISO v5</b> con los dos primeros pasos de la guía de PPSSPP. No hace falta abrir el emulador. Si ya tienes la v5 de PC, úsala directamente.</li>
+<li><b>Descomprime la actualización</b> junto a la v5. Aplica el segundo parche sobre esa ISO y guarda la salida con el nombre exacto que aparece aquí.<pre>xdelta3 -d -s "K-ON HD - Latino v5.iso" kon-ps3-v53.xdelta "K-ON HD - Latino PS3 v5.3 [NPJB40002].iso"</pre></li>
+<li><b>Copia los dos archivos</b> a <code>/dev_hdd0/PSPISO/</code> por FTP. Deben quedar juntos la nueva ISO v5.3 y el perfil del ZIP cuyo nombre termina en <code>.iso.MINIS2.EDAT</code>. Conserva ambos nombres. Deja intacta la instalación japonesa.</li>
+<li><b>En la consola</b>, activa HEN si tu equipo lo requiere. Con webMAN MOD y PSP Remasters Launcher ya instalados, entra en Juegos de webMAN → PSP y monta la v5.3. Abre <b>PSP Remasters Launcher</b> y elige PSP Remaster si aparece el selector. El ícono japonés abre el original.</li>
+</ol></div>
+<div class="paper guide" id="sub" hidden><h3>Letras en español para Windows</h3><ol><li>Descarga <b>Jugar con subtítulos.exe</b>. Es un complemento opcional para PPSSPP en Windows.</li><li>Abre la ISO v5 en modo ventana. Ejecuta el complemento y vuelve al juego. Mantén PPSSPP en primer plano.</li><li>Inicia una de las 19 canciones. El programa reconoce el audio de salida de Windows y muestra la letra arriba a la izquierda. Puede tardar unos segundos. Evita reproducir otra música al mismo tiempo.</li></ol><p>La sincronización depende del audio. Esta función no está disponible en PS3.</p></div>
+</section>
+<section id="capturas"><h2><i>★</i> Dentro del juego</h2><p class="lead">Capturas de la v5 en PPSSPP. Toca una imagen para ampliarla.</p><div class="shots" id="shots"></div>
+<p class="lead">PS3 v5.3 · <a href="img/comparacion.png">Comparar los menús</a> · <a href="img/dialogos.png">Ver pruebas de diálogo</a></p></section>
+<section id="ayuda"><h2><i>?</i> Preguntas frecuentes</h2><div class="paper">
+<details open><summary>¿Qué incluye la traducción?</summary><p>Menús, instrucciones y diálogos en español latino, con los nombres de las canciones en romaji. Las voces y las canciones conservan el audio japonés. La v5.3 adapta los gráficos a PS3 y revisa 463 intervenciones en 49 escenas. Pueden quedar textos aislados sin traducir o con errores de presentación.</p></details>
+<details><summary>¿Por qué xdelta indica un error de suma de comprobación?</summary><p>Verifica el archivo de origen arriba. El primer parche necesita la ISO japonesa interna y el segundo necesita la v5 exacta. Si la ISO coincide, revisa la descarga y el espacio libre. Cada salida ocupa unos 1,86 GB.</p></details>
+<details><summary>¿Qué hago si veo letras partidas o una pantalla negra en PS3?</summary><p>Verifica que montaste la v5.3 y que su perfil tiene el nombre completo de la ISO seguido de <code>.MINIS2.EDAT</code>. Actualiza la lista de juegos de webMAN y vuelve a montarla desde el menú principal. Evita reemplazar el EBOOT.PBP original.</p></details>
+<details><summary>¿Sirve en una PSP física?</summary><p>Esta edición se preparó para la versión HD en PPSSPP y PS3. La ISO de PSP ULJM05709 no es compatible con este parche.</p></details></div></section>
+<section id="creditos"><h2><i>♥</i> Créditos y agradecimientos</h2><div class="paper credits">
+<h3>Edición en español latino</h3><p><b>Equipo del parche latino</b> · Coordinación, aporte del logo y pruebas en consola. Traducción, adaptación gráfica, herramientas y página realizadas con asistencia de Codex de OpenAI.</p>
+<h3><a href="https://frain-breeze.github.io/kon/">Frain_Breeze, Wxnder y KingSizzle ↗</a></h3><p>El parche en inglés de este equipo sirvió de base para adaptar la versión HD. Su trabajo en los textos y gráficos hizo posible esta edición en español. Su guía también inspiró las instrucciones de instalación.</p>
+<h3><a href="https://cailet0422.github.io/kon-houkago-live-korean/">cailet0422 ↗</a></h3><p>El <a href="https://github.com/cailet0422/kon-houkago-live-korean">proyecto coreano</a> aportó herramientas y tablas para leer los textos, las texturas UVR y las escenas TTS. Su página inspiró la consola rosa, los casetes y el estilo visual de esta web. <a href="cailet0422-MIT.txt">Licencia MIT del proyecto</a>.</p>
+<h3>El juego y la obra original</h3><p>K-ON! es una obra de kakifly, publicada por Houbunsha. Gracias a Kyoto Animation por la adaptación animada y a SEGA por el juego. Las imágenes, la música y las marcas pertenecen a sus respectivos titulares. Este proyecto de fans es independiente y no cuenta con respaldo oficial.</p>
+<details><summary>Herramientas, tipografías y licencias</summary><p>Gracias a los proyectos PPSSPP, webMAN MOD, PSP Remasters Launcher, iPBP de LunaMoo y xdelta3. Verificación local con <a href="hash-wasm-MIT.txt">hash-wasm de Dani Biró</a>. Tipografías <a href="fonts/fredoka.txt">Fredoka</a> y <a href="fonts/nunito.txt">Nunito</a>, bajo licencia SIL Open Font License.</p></details></div></section>
+</main><footer class="end"><a href="https://github.com/konata-izumi295/kon-latino">GitHub</a>♫ &nbsp; ¡Nos vemos en el club! &nbsp; ♫ <a href="#inicio">Volver arriba ↑</a></footer>
+<dialog><button aria-label="Cerrar imagen">×</button><img alt=""><p></p></dialog>
+</body></html>
+
