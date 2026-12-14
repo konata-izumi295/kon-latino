@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380">
+<g stroke="#f586a8" stroke-width="2.6" opacity=".65" fill="none" stroke-linecap="round">
+<path transform="translate(0 0)" d="M15 115 C200 34 250 330 450 240 S710 55 788 121"/>
+<path transform="translate(0 13)" d="M15 115 C200 34 250 330 450 240 S710 55 788 121"/>
+<path transform="translate(0 26)" d="M15 115 C200 34 250 330 450 240 S710 55 788 121"/>
+<path transform="translate(0 39)" d="M15 115 C200 34 250 330 450 240 S710 55 788 121"/>
+<path transform="translate(0 52)" d="M15 115 C200 34 250 330 450 240 S710 55 788 121"/>
+</g>
+<g fill="#f586a8"><path d="M55 141v-45h4v45zM753 135V90h4v45z"/><ellipse cx="47" cy="142" rx="12" ry="8" transform="rotate(-22 47 142)"/><ellipse cx="745" cy="136" rx="12" ry="8" transform="rotate(-22 745 136)"/></g></svg>

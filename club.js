@@ -5,6 +5,7 @@ function show(i){
  index=(i+slides.length)%slides.length;
  $('#slide').src='img/'+slides[index][0]+'.png';
  $('#slide').alt=slides[index][1];
+ $('#caption').textContent='0'+(index+1)+'  /  '+slides[index][1];
  [...$('#dots').children].forEach((el,j)=>el.setAttribute('aria-current',j===index));
 }
 slides.forEach(([file,title],i)=>{
@@ -14,8 +15,30 @@ slides.forEach(([file,title],i)=>{
 });
 $('dialog').onclick=e=>{if(e.target.matches('dialog,button'))$('dialog').close()};
 $('#prev').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);show(0);
+$('.screen').onclick=()=>$('#shots').children[index].click();
+const menu=$('.menu');
+function toggleMenu(open){
+ menu.setAttribute('aria-expanded',String(open));
+ $('#links').classList.toggle('open',open);
+}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}
+});
 const tabs=document.querySelectorAll('[data-tab]');
 tabs.forEach(b=>b.onclick=()=>tabs.forEach(t=>{t.setAttribute('aria-pressed',b===t);$('#'+t.dataset.tab).hidden=t!==b}));
+document.querySelectorAll('pre').forEach(pre=>{
+ const btn=document.createElement('button');
+ btn.className='copy';
+ btn.textContent='Copiar comando';
+ btn.onclick=async()=>{
+  try{await navigator.clipboard.writeText(pre.textContent);btn.textContent='✓ Copiado'}
+  catch{const sel=window.getSelection();sel.selectAllChildren(pre);btn.textContent='Texto seleccionado'}
+  setTimeout(()=>btn.textContent='Copiar comando',2200);
+ };
+ pre.after(btn);
+});
 const valid=[
  ['HD japonesa','5655c1a934ff493f62e820a7d61770af099a19902183f90a988fcf6107c4594b','Aplica el parche base v5.'],
  ['Latino v5','c4d75d84c3a0de531a0b147cf18982ed1e94ed979f1a689026597592c46b49d2','Lista para PPSSPP. Para PS3 aplica la actualización v5.3.'],
